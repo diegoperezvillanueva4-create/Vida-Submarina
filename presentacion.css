@@ -1,0 +1,123 @@
+html, body {
+    font-family: 'Poppins', sans-serif;
+    height: 100%;
+}
+
+/* Contenedor de diapositivas con scroll-snap */
+#slides {
+    height: 100vh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+#slides::-webkit-scrollbar { width: 0; height: 0; }
+
+/* Cada diapositiva ocupa el alto de la pantalla */
+.slide {
+    min-height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 6.5rem 1.5rem 4rem;
+    box-sizing: border-box;
+}
+
+/* Animación de entrada para el contenido de cada diapositiva */
+@keyframes slideFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.slide-anim {
+    opacity: 0;
+}
+.slide.in-view .slide-anim {
+    animation: slideFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Indicador de scroll en la portada */
+.scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.75);
+    animation: cueBounce 2.2s infinite;
+}
+@keyframes cueBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* Puntos de navegación */
+.nav-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.nav-dot:hover { background: rgba(255, 255, 255, 0.5); }
+.nav-dot.active {
+    background: #22d3ee;
+    width: 26px;
+}
+
+/* Botones de navegación anterior/siguiente */
+.nav-arrow-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+}
+.nav-arrow-btn:hover:not(:disabled) {
+    background: rgba(6, 182, 212, 0.9);
+    transform: translateY(-2px);
+}
+.nav-arrow-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Tarjetas de estadísticas con efecto vidrio (slide 3) */
+.stat-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+}
+
+/* Contenedor de gráficos tipo gauge */
+.gauge-wrapper {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+}
+
+/* Efecto hover para tarjetas */
+.hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-scale:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}

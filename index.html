@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODS 14: Vida Submarina</title>
+    
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconos de Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Mensaje tipo Marquesina -->
+    <div class="marquee-container shadow-md">
+        <div class="marquee-content">
+            🌊 ¡Bienvenidos! Proteger nuestros océanos es tarea de todos. El ODS 14 busca conservar y utilizar de forma sostenible los mares y recursos marinos. ¡Únete al cambio para salvar nuestro pulmón azul! 🐠
+        </div>
+    </div>
+
+    <!-- Sección Hero (Encabezado principal) -->
+    <header class="relative bg-blue-900 text-white overflow-hidden">
+        <!-- Imagen de fondo con overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1498623116890-37e912163d5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Océano" class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-t from-blue-900 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-6xl mx-auto px-6 py-24 md:py-32 text-center">
+            <div class="inline-flex items-center justify-center p-3 bg-blue-500 rounded-full mb-6 shadow-lg">
+                <i data-lucide="waves" class="w-10 h-10 text-white"></i>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">ODS 14: Vida Submarina</h1>
+            <p class="text-xl md:text-2xl text-blue-100 max-w-3xl mx-auto font-light">
+                Conservar y utilizar de forma sostenible los océanos, los mares y los recursos marinos para el desarrollo sostenible.
+            </p>
+            <div class="mt-8">
+                <a href="presentacion.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-blue-950 font-bold px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
+                    <i data-lucide="presentation" class="w-5 h-5"></i>
+                    Ver Presentación
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-6xl mx-auto px-6 py-16 space-y-24">
+
+        <!-- Sección de Introducción -->
+        <section class="flex flex-col md:flex-row gap-12 items-center">
+            <div class="md:w-1/2 space-y-6">
+                <h2 class="text-3xl font-bold text-blue-900 border-b-4 border-cyan-500 inline-block pb-2">El Pulmón Azul de la Tierra</h2>
+                <p class="text-lg leading-relaxed text-slate-600">
+                    Los océanos cubren <strong>más del 70% de la superficie del planeta</strong>, regulan el clima global, producen gran parte del oxígeno que respiramos y son la principal fuente de proteínas para miles de millones de personas.
+                </p>
+                <p class="text-lg leading-relaxed text-slate-600">
+                    Sin embargo, actualmente enfrentan un deterioro sin precedentes debido a la actividad humana. Es por esto que las Naciones Unidas han establecido el <strong>Objetivo de Desarrollo Sostenible número 14</strong>.
+                </p>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Isla y océano limpio" class="rounded-2xl shadow-xl w-full object-cover h-80">
+            </div>
+        </section>
+
+        <!-- Sección: Artículo de Contaminación de los Océanos -->
+        <section id="contaminacion-oceanos" class="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-blue-50">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center p-3 bg-red-100 rounded-full mb-4 shadow-sm">
+                    <i data-lucide="alert-triangle" class="w-8 h-8 text-red-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">La Epidemia Invisible: La Contaminación de Nuestros Océanos</h2>
+                <p class="text-slate-500 max-w-3xl mx-auto">
+                    Los ecosistemas marinos están bajo un asedio constante debido a las acciones humanas en tierra firme. Explora los tres mayores desafíos ambientales que amenazan la vida submarina actual.
+                </p>
+            </div>
+
+            <!-- Menú de Pestañas (Tabs) -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10 border-b border-slate-100 pb-6">
+                <button class="pollution-tab active bg-blue-900 text-white border-blue-900 px-5 py-2.5 rounded-xl border font-semibold text-sm transition-all hover:shadow-md flex items-center gap-2" data-tab="plasticos">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i> Plásticos y Microplásticos
+                </button>
+                <button class="pollution-tab bg-white text-slate-600 border-slate-200 px-5 py-2.5 rounded-xl border font-semibold text-sm transition-all hover:bg-slate-50 hover:border-slate-300 hover:shadow-md flex items-center gap-2" data-tab="quimicos">
+                    <i data-lucide="flask-conical" class="w-4 h-4"></i> Contaminación Química
+                </button>
+                <button class="pollution-tab bg-white text-slate-600 border-slate-200 px-5 py-2.5 rounded-xl border font-semibold text-sm transition-all hover:bg-slate-50 hover:border-slate-300 hover:shadow-md flex items-center gap-2" data-tab="acidificacion">
+                    <i data-lucide="thermometer" class="w-4 h-4"></i> Acidificación y Calentamiento
+                </button>
+            </div>
+
+            <!-- Contenido del Artículo -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Columna Izquierda: Información de Artículo (7/12 cols) -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h3 id="pollution-title" class="text-2xl font-bold text-blue-900 border-l-4 border-red-500 pl-4 py-1 animate-fade-in">
+                            Plásticos y Microplásticos
+                        </h3>
+                        <p id="pollution-text" class="text-slate-600 leading-relaxed text-base md:text-lg animate-fade-in">
+                            Más de 12 millones de toneladas de plástico entran al océano cada año, equivalentes a vaciar un camión de basura por minuto. Bajo la acción de la radiación solar y el oleaje, estos materiales no se biodegradan, sino que se fragmentan en microplásticos menores a 5mm. Estas partículas invisibles son ingeridas por peces, moluscos y aves marinas, absorbiendo toxinas químicas que luego ingresan directamente a la cadena alimentaria humana.
+                        </p>
+                    </div>
+                    <!-- Contenedor de Imagen -->
+                    <div class="overflow-hidden rounded-2xl shadow-lg h-64 md:h-80 w-full relative">
+                        <img id="pollution-image" src="articulo_plasticos.jpg" 
+                            alt="Plásticos y Microplásticos" 
+                            class="w-full h-full object-cover animate-fade-in">
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta de Estadísticas de Impacto (5/12 cols) -->
+                <div class="lg:col-span-5 flex flex-col justify-center">
+                    <div id="pollution-stat-card" class="bg-cyan-50 border border-cyan-100 text-cyan-900 p-8 rounded-2xl shadow-md flex flex-col justify-center items-center text-center h-full transition-all duration-300 animate-fade-in">
+                        <div id="pollution-stat-icon-wrapper" class="bg-white/80 p-4 rounded-full shadow-inner mb-4 flex items-center justify-center">
+                            <i data-lucide="trash-2" class="w-10 h-10 text-cyan-600"></i>
+                        </div>
+                        <span class="text-xs uppercase tracking-widest font-bold opacity-70 mb-2">Estadística de Impacto</span>
+                        <div id="pollution-stat-num" class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 select-none">
+                            8M
+                        </div>
+                        <p id="pollution-stat-label" class="text-sm md:text-base font-semibold leading-relaxed max-w-xs">
+                            Fragmentos de plástico ingresan a los océanos cada día, asfixiando la vida marina.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Metas -->
+        <section class="bg-white rounded-3xl shadow-xl p-8 md:p-12">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">Metas principales del ODS 14</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">Para revertir el daño a nuestros mares, se han establecido metas específicas que los países deben alcanzar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Meta 1 -->
+                <div class="bg-cyan-50 rounded-2xl p-6 hover-scale border border-cyan-100">
+                    <div class="bg-cyan-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md">
+                        <i data-lucide="trash-2" class="text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-900 mb-3">Reducir la contaminación marina</h3>
+                    <p class="text-slate-600 text-sm">Prevenir y disminuir todo tipo de contaminación en los océanos, especialmente la proveniente de actividades terrestres (plásticos, microplásticos y nutrientes).</p>
+                </div>
+
+                <!-- Meta 2 -->
+                <div class="bg-blue-50 rounded-2xl p-6 hover-scale border border-blue-100">
+                    <div class="bg-blue-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md">
+                        <i data-lucide="shield-check" class="text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-900 mb-3">Proteger ecosistemas</h3>
+                    <p class="text-slate-600 text-sm">Gestionar, proteger y restaurar de manera sostenible los ecosistemas marinos y costeros para evitar efectos adversos y fortalecer su resiliencia.</p>
+                </div>
+
+                <!-- Meta 3 -->
+                <div class="bg-teal-50 rounded-2xl p-6 hover-scale border border-teal-100">
+                    <div class="bg-teal-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md">
+                        <i data-lucide="flask-conical" class="text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-900 mb-3">Combatir la acidificación</h3>
+                    <p class="text-slate-600 text-sm">Minimizar y abordar los impactos de la acidificación (causada por el exceso de CO2 que absorbe el mar) mediante mayor cooperación científica.</p>
+                </div>
+
+                <!-- Meta 4 -->
+                <div class="bg-indigo-50 rounded-2xl p-6 hover-scale border border-indigo-100">
+                    <div class="bg-indigo-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md">
+                        <i data-lucide="fish-symbol" class="text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-900 mb-3">Fomentar la pesca sostenible</h3>
+                    <p class="text-slate-600 text-sm">Poner fin a la sobrepesca y a las prácticas destructivas, restaurando las poblaciones de peces a niveles ecológicamente seguros.</p>
+                </div>
+
+                <!-- Meta 5 -->
+                <div class="bg-sky-50 rounded-2xl p-6 hover-scale border border-sky-100">
+                    <div class="bg-sky-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md">
+                        <i data-lucide="map" class="text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-900 mb-3">Conservar áreas marinas</h3>
+                    <p class="text-slate-600 text-sm">Conservar al menos el 10% de las zonas costeras y marinas, de acuerdo con las leyes nacionales y el derecho internacional.</p>
+                </div>
+
+                <!-- Meta 6 -->
+                <div class="bg-emerald-50 rounded-2xl p-6 hover-scale border border-emerald-100">
+                    <div class="bg-emerald-500 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md">
+                        <i data-lucide="ban" class="text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-900 mb-3">Eliminar subsidios dañinos</h3>
+                    <p class="text-slate-600 text-sm">Prohibir ciertas formas de subvenciones a la pesca que contribuyen a la sobrecapacidad y a la pesca ilegal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Galería de Imágenes -->
+        <section>
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-blue-900 mb-4 border-b-4 border-cyan-500 inline-block pb-2">Galería Submarina</h2>
+                <p class="text-slate-500 mt-2">Haz clic en las imágenes para ampliarlas</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- Imagen 1: Arrecife de coral -->
+                <div class="gallery-item overflow-hidden rounded-xl cursor-pointer shadow-md h-64 relative group" onclick="openLightbox('arrecife_coral.png')">
+                    <img src="arrecife_coral.png" alt="Arrecife de coral vibrante con peces tropicales" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-blue-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-10 h-10"></i>
+                    </div>
+                </div>
+                <!-- Imagen 2: Tortuga marina -->
+                <div class="gallery-item overflow-hidden rounded-xl cursor-pointer shadow-md h-64 relative group" onclick="openLightbox('tortuga_marina.png')">
+                    <img src="tortuga_marina.png" alt="Tortuga marina nadando en aguas cristalinas" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-blue-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-10 h-10"></i>
+                    </div>
+                </div>
+                <!-- Imagen 3: Banco de peces -->
+                <div class="gallery-item overflow-hidden rounded-xl cursor-pointer shadow-md h-64 relative group" onclick="openLightbox('banco_peces.png')">
+                    <img src="banco_peces.png" alt="Banco de peces formando patrones en el océano" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-blue-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-10 h-10"></i>
+                    </div>
+                </div>
+                <!-- Imagen 4: Contaminación plástica -->
+                <div class="gallery-item overflow-hidden rounded-xl cursor-pointer shadow-md h-64 relative group" onclick="openLightbox('contaminacion_plastico.png')">
+                    <img src="contaminacion_plastico.png" alt="Contaminación por plástico en el océano" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-blue-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-center p-4">
+                        <p class="text-white font-semibold">El problema: Contaminación plástica</p>
+                    </div>
+                </div>
+                <!-- Imagen 5: Buceador limpiando -->
+                <div class="gallery-item overflow-hidden rounded-xl cursor-pointer shadow-md h-64 relative group" onclick="openLightbox('buceador_limpieza.png')">
+                    <img src="buceador_limpieza.png" alt="Buceadora limpiando residuos del fondo marino" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-blue-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-10 h-10"></i>
+                    </div>
+                </div>
+                <!-- Imagen 6: Ballena -->
+                <div class="gallery-item overflow-hidden rounded-xl cursor-pointer shadow-md h-64 relative group" onclick="openLightbox('ballena_oceano.png')">
+                    <img src="ballena_oceano.png" alt="Ballena jorobada saltando fuera del agua" class="gallery-img w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-blue-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-10 h-10"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Gráficos: Progreso de Áreas Marinas Protegidas -->
+        <section id="graficos-amp" class="bg-white rounded-3xl shadow-xl p-8 md:p-12">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center justify-center p-3 bg-blue-500 rounded-full mb-4 shadow-lg">
+                    <i data-lucide="bar-chart-3" class="w-8 h-8 text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">Progreso de Áreas Marinas Protegidas</h2>
+                <p class="text-slate-500 max-w-3xl mx-auto">
+                    Porcentaje de aguas territoriales protegidas por cada país frente a la 
+                    <strong class="text-blue-700">meta global del ODS 14 (10%)</strong>. 
+                    Algunos países lideran con creces, mientras otros aún tienen un largo camino por recorrer.
+                </p>
+            </div>
+
+            <!-- Gráfico de Barras Horizontales -->
+            <div class="mb-16">
+                <h3 class="text-xl font-semibold text-blue-900 mb-2 flex items-center gap-2">
+                    <i data-lucide="align-horizontal-distribute-start" class="w-5 h-5 text-cyan-500"></i>
+                    Comparativa entre Países
+                </h3>
+                <p class="text-sm text-slate-400 mb-6">La línea punteada indica la meta del 10% del ODS 14</p>
+                <div class="bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl p-4 md:p-6 border border-blue-100" style="position: relative; height: 520px;">
+                    <canvas id="chartBarrasAMP"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráficos de Donut / Gauge -->
+            <div>
+                <h3 class="text-xl font-semibold text-blue-900 mb-2 flex items-center gap-2">
+                    <i data-lucide="pie-chart" class="w-5 h-5 text-cyan-500"></i>
+                    Progreso Individual hacia la Meta
+                </h3>
+                <p class="text-sm text-slate-400 mb-6">Cada anillo muestra qué tan cerca está un país de cumplir la meta del 10%</p>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                    <div class="bg-gradient-to-br from-slate-50 to-cyan-50 rounded-2xl p-4 border border-cyan-100 text-center hover-scale">
+                        <div style="position: relative; width: 100%; aspect-ratio: 1;">
+                            <canvas id="donutPalau"></canvas>
+                        </div>
+                        <p class="mt-2 text-sm font-semibold text-blue-900">Palaos</p>
+                        <p class="text-xs text-cyan-600">83.3%</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-50 to-blue-50 rounded-2xl p-4 border border-blue-100 text-center hover-scale">
+                        <div style="position: relative; width: 100%; aspect-ratio: 1;">
+                            <canvas id="donutChile"></canvas>
+                        </div>
+                        <p class="mt-2 text-sm font-semibold text-blue-900">Chile</p>
+                        <p class="text-xs text-cyan-600">42.4%</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-50 to-teal-50 rounded-2xl p-4 border border-teal-100 text-center hover-scale">
+                        <div style="position: relative; width: 100%; aspect-ratio: 1;">
+                            <canvas id="donutAustralia"></canvas>
+                        </div>
+                        <p class="mt-2 text-sm font-semibold text-blue-900">Australia</p>
+                        <p class="text-xs text-cyan-600">41.6%</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-50 to-indigo-50 rounded-2xl p-4 border border-indigo-100 text-center hover-scale">
+                        <div style="position: relative; width: 100%; aspect-ratio: 1;">
+                            <canvas id="donutMexico"></canvas>
+                        </div>
+                        <p class="mt-2 text-sm font-semibold text-blue-900">México</p>
+                        <p class="text-xs text-cyan-600">22.0%</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-50 to-amber-50 rounded-2xl p-4 border border-amber-100 text-center hover-scale">
+                        <div style="position: relative; width: 100%; aspect-ratio: 1;">
+                            <canvas id="donutChina"></canvas>
+                        </div>
+                        <p class="mt-2 text-sm font-semibold text-blue-900">China</p>
+                        <p class="text-xs text-amber-600">4.1%</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-50 to-red-50 rounded-2xl p-4 border border-red-100 text-center hover-scale">
+                        <div style="position: relative; width: 100%; aspect-ratio: 1;">
+                            <canvas id="donutTurquia"></canvas>
+                        </div>
+                        <p class="mt-2 text-sm font-semibold text-blue-900">Turquía</p>
+                        <p class="text-xs text-red-500">1.3%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nota al pie -->
+            <div class="mt-10 bg-blue-50 rounded-xl p-4 border border-blue-100 flex items-start gap-3">
+                <i data-lucide="info" class="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0"></i>
+                <p class="text-xs text-slate-500">
+                    <strong class="text-blue-700">Fuente:</strong> Datos basados en el indicador ODS 14.5.1 del Banco Mundial y la Base de Datos Mundial de Áreas Protegidas (WDPA). 
+                    Las cifras representan el porcentaje de aguas territoriales nacionales (hasta 12 millas náuticas) designadas como áreas marinas protegidas.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sección de Interacción: Comunidad y Acción -->
+        <section id="comunidad" class="space-y-12">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center p-3 bg-cyan-500 rounded-full mb-4 shadow-lg">
+                    <i data-lucide="messages-square" class="w-8 h-8 text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-blue-900 mb-4">Comunidad Activa: Únete al Cambio</h2>
+                <p class="text-slate-500 max-w-3xl mx-auto">
+                    Comparte tus ideas, compromisos o preguntas con otros defensores del océano, y participa en nuestras encuestas comunitarias en tiempo real.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Columna Izquierda: Formulario y Muro de Mensajes (2/3 de ancho) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-blue-50">
+                        <h3 class="text-xl font-semibold text-blue-900 mb-6 flex items-center gap-2">
+                            <i data-lucide="pen-tool" class="text-cyan-500"></i>
+                            Publicar un Compromiso o Mensaje
+                        </h3>
+                        
+                        <form id="commentForm" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Nombre / Alias</label>
+                                    <input type="text" id="authorName" required placeholder="Ej. Marina Azul o Guardián del Mar" 
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 outline-none transition-all text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Categoría</label>
+                                    <select id="messageCategory" 
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 outline-none transition-all text-sm bg-white">
+                                        <option value="compromiso">🌊 Compromiso Ecológico</option>
+                                        <option value="pregunta">❓ Pregunta / Duda</option>
+                                        <option value="idea">💡 Idea de Proyecto</option>
+                                        <option value="debate">🗣️ Debate / Opinión</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Selecciona tu Avatar Marino</label>
+                                <div class="flex flex-wrap gap-3">
+                                    <button type="button" class="avatar-opt active border-2 border-cyan-500 bg-cyan-50/50 p-2.5 rounded-xl flex items-center gap-2 text-sm text-cyan-900 transition-all font-medium" data-avatar="fish">
+                                        <i data-lucide="fish" class="w-5 h-5 text-cyan-600"></i> Pez
+                                    </button>
+                                    <button type="button" class="avatar-opt border-2 border-slate-100 hover:border-cyan-200 p-2.5 rounded-xl flex items-center gap-2 text-sm text-slate-600 transition-all font-medium" data-avatar="turtle">
+                                        <i data-lucide="turtle" class="w-5 h-5 text-teal-600"></i> Tortuga
+                                    </button>
+                                    <button type="button" class="avatar-opt border-2 border-slate-100 hover:border-cyan-200 p-2.5 rounded-xl flex items-center gap-2 text-sm text-slate-600 transition-all font-medium" data-avatar="anchor">
+                                        <i data-lucide="anchor" class="w-5 h-5 text-blue-600"></i> Ancla
+                                    </button>
+                                    <button type="button" class="avatar-opt border-2 border-slate-100 hover:border-cyan-200 p-2.5 rounded-xl flex items-center gap-2 text-sm text-slate-600 transition-all font-medium" data-avatar="shield">
+                                        <i data-lucide="shield" class="w-5 h-5 text-indigo-600"></i> Guardián
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Tu Mensaje</label>
+                                <textarea id="messageText" required rows="3" placeholder="¿Qué acción vas a tomar para proteger el mar o qué te gustaría compartir con la comunidad?" 
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 outline-none transition-all text-sm resize-none"></textarea>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button type="submit" class="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-sm">
+                                    <i data-lucide="send" class="w-4 h-4"></i> Publicar en el Muro
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Muro de Mensajes Filtrable -->
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-100 p-3 rounded-2xl">
+                            <span class="text-sm font-bold text-blue-900 ml-2">Muro de la Comunidad</span>
+                            <!-- Filtros -->
+                            <div class="flex flex-wrap gap-1.5">
+                                <button class="filter-btn active bg-cyan-600 text-white text-xs px-3 py-1.5 rounded-lg font-medium transition-all" data-filter="all">Todos</button>
+                                <button class="filter-btn bg-white hover:bg-slate-50 text-slate-600 text-xs px-3 py-1.5 rounded-lg font-medium transition-all border border-slate-200" data-filter="compromiso">Compromisos</button>
+                                <button class="filter-btn bg-white hover:bg-slate-50 text-slate-600 text-xs px-3 py-1.5 rounded-lg font-medium transition-all border border-slate-200" data-filter="pregunta">Preguntas</button>
+                                <button class="filter-btn bg-white hover:bg-slate-50 text-slate-600 text-xs px-3 py-1.5 rounded-lg font-medium transition-all border border-slate-200" data-filter="idea">Ideas</button>
+                                <button class="filter-btn bg-white hover:bg-slate-50 text-slate-600 text-xs px-3 py-1.5 rounded-lg font-medium transition-all border border-slate-200" data-filter="debate">Debates</button>
+                            </div>
+                        </div>
+
+                        <!-- Lista de Mensajes (Renderizado dinámico) -->
+                        <div id="messagesList" class="space-y-4 max-h-[500px] overflow-y-auto pr-1">
+                            <!-- Los mensajes se insertarán aquí por JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Encuesta Interactiva (1/3 de ancho) -->
+                <div>
+                    <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8 border border-blue-50 h-full flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2 flex items-center gap-2">
+                                <i data-lucide="vote" class="text-cyan-500"></i>
+                                Encuesta Comunitaria
+                            </h3>
+                            <p class="text-xs text-slate-400 mb-6">Tu voto ayuda a mostrar las prioridades de la comunidad</p>
+                            
+                            <h4 id="pollQuestion" class="text-sm md:text-base font-semibold text-slate-800 mb-4 leading-snug">
+                                ¿Cuál crees que es la acción individual con mayor impacto para salvar los océanos?
+                            </h4>
+
+                            <!-- Formulario de Votación -->
+                            <form id="pollForm" class="space-y-3">
+                                <label class="poll-option-label block p-3.5 rounded-2xl border border-slate-100 hover:border-cyan-200 hover:bg-cyan-50/30 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <input type="radio" name="pollOption" value="0" required class="mt-1 accent-cyan-500">
+                                        <span class="text-xs md:text-sm font-medium text-slate-700 leading-tight">Reducir el plástico de un solo uso cotidianamente</span>
+                                    </div>
+                                </label>
+                                <label class="poll-option-label block p-3.5 rounded-2xl border border-slate-100 hover:border-cyan-200 hover:bg-cyan-50/30 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <input type="radio" name="pollOption" value="1" class="mt-1 accent-cyan-500">
+                                        <span class="text-xs md:text-sm font-medium text-slate-700 leading-tight">Consumir mariscos y peces de origen sostenible certificado</span>
+                                    </div>
+                                </label>
+                                <label class="poll-option-label block p-3.5 rounded-2xl border border-slate-100 hover:border-cyan-200 hover:bg-cyan-50/30 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <input type="radio" name="pollOption" value="2" class="mt-1 accent-cyan-500">
+                                        <span class="text-xs md:text-sm font-medium text-slate-700 leading-tight">Participar y apoyar limpiezas de playas y ríos locales</span>
+                                    </div>
+                                </label>
+                                <label class="poll-option-label block p-3.5 rounded-2xl border border-slate-100 hover:border-cyan-200 hover:bg-cyan-50/30 cursor-pointer transition-all">
+                                    <div class="flex items-start gap-3">
+                                        <input type="radio" name="pollOption" value="3" class="mt-1 accent-cyan-500">
+                                        <span class="text-xs md:text-sm font-medium text-slate-700 leading-tight">Educar a otros y difundir el ODS 14 en redes y comunidad</span>
+                                    </div>
+                                </label>
+                                
+                                <button type="submit" class="w-full mt-4 bg-cyan-600 hover:bg-cyan-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2">
+                                    <i data-lucide="check-square" class="w-4 h-4"></i> Votar ahora
+                                </button>
+                            </form>
+
+                            <!-- Resultados de la Votación (Ocultos por defecto, se muestran al votar) -->
+                            <div id="pollResults" class="space-y-4 hidden animate-fade-in">
+                                <div class="space-y-3">
+                                    <!-- Opción 0 -->
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between text-xs font-semibold text-slate-700">
+                                            <span>Reducir plásticos cotidianos</span>
+                                            <span id="pctOpt0">0%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                            <div id="barOpt0" class="bg-cyan-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- Opción 1 -->
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between text-xs font-semibold text-slate-700">
+                                            <span>Consumo sostenible certificado</span>
+                                            <span id="pctOpt1">0%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                            <div id="barOpt1" class="bg-blue-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- Opción 2 -->
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between text-xs font-semibold text-slate-700">
+                                            <span>Limpieza de playas y ríos</span>
+                                            <span id="pctOpt2">0%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                            <div id="barOpt2" class="bg-teal-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- Opción 3 -->
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between text-xs font-semibold text-slate-700">
+                                            <span>Educar y difundir el ODS 14</span>
+                                            <span id="pctOpt3">0%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                            <div id="barOpt3" class="bg-indigo-500 h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-center pt-2">
+                                    <p class="text-xs text-slate-400 font-medium">
+                                        Total de votos: <span id="pollTotalVotes">0</span>
+                                    </p>
+                                    <button id="changeVoteBtn" class="mt-3 text-cyan-600 hover:text-cyan-700 text-xs font-bold transition-all underline">
+                                        Cambiar mi voto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Info box footer for the poll column -->
+                        <div class="mt-6 bg-cyan-50/50 rounded-2xl p-4 border border-cyan-100/50 flex items-start gap-2.5">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-cyan-600 mt-0.5 flex-shrink-0"></i>
+                            <p class="text-xs leading-normal text-slate-600">
+                                Tu participación ayuda a concienciar sobre qué acciones consideramos primordiales. ¡Haz oír tu voz!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Resumen -->
+    <footer class="bg-blue-950 text-white py-12 mt-12 border-t-4 border-cyan-500">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="flex justify-center mb-6">
+                <i data-lucide="anchor" class="w-12 h-12 text-cyan-400"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">En Resumen</h3>
+            <p class="text-blue-200 leading-relaxed italic text-lg">
+                "El ODS 14 es un llamado a la acción global para dejar de agotar los recursos del 'pulmón azul' de la Tierra y comenzar a gestionarlos de una manera que garantice la supervivencia de las especies marinas y de la humanidad a largo plazo."
+            </p>
+            <div class="mt-8 pt-8 border-t border-blue-800 text-sm text-blue-400">
+                Diseñado para crear conciencia sobre el Objetivo de Desarrollo Sostenible 14.
+            </div>
+            
+            <div class="mt-4">
+                <a href="https://www.tiktok.com/@vida.submarina7?_r=1&_t=ZS-96FirxmRDSG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-blue-300 hover:text-cyan-400 transition-colors duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.71a8.19 8.19 0 004.76 1.52V6.79a4.84 4.84 0 01-1-.1z"/>
+                    </svg>
+                    <span class="text-sm font-medium">@vida.submarina7</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Elemento del Lightbox (Modal de la Galería) -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/90 items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white hover:text-cyan-400 transition-colors">
+            <i data-lucide="x-circle" class="w-10 h-10"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Imagen ampliada" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl">
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

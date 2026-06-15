@@ -1,0 +1,120 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Animación para la marquesina (Marquee) */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    background-color: #082f49; /* Azul oscuro */
+    color: #bae6fd; /* Azul claro */
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+}
+
+.marquee-content {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 25s linear infinite;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Efectos hover para las tarjetas y galería */
+.hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-scale:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Efecto de imagen en la galería */
+.gallery-img {
+    transition: transform 0.5s ease;
+}
+.gallery-item:hover .gallery-img {
+    transform: scale(1.05);
+}
+
+/* Modal / Lightbox (Oculto por defecto) */
+#lightbox {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+#lightbox.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* --- Estilos para la Nueva Sección de Interacción (Comunidad y Encuesta) --- */
+
+/* Animación simple de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Personalización de la barra de desplazamiento del muro de mensajes */
+#messagesList {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+#messagesList::-webkit-scrollbar {
+    width: 6px;
+}
+#messagesList::-webkit-scrollbar-track {
+    background: transparent;
+}
+#messagesList::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* slate-300 */
+    border-radius: 4px;
+}
+#messagesList::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; /* slate-400 */
+}
+
+/* Efecto de pulso en botón de Like */
+.like-btn i {
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.like-btn:active i {
+    transform: scale(1.4);
+}
+
+/* Estilos de opción seleccionada en la Encuesta */
+.poll-option-label {
+    transition: all 0.25s ease;
+}
+.poll-option-label:has(input:checked) {
+    border-color: #06b6d4 !important; /* cyan-500 */
+    background-color: rgba(6, 182, 212, 0.05) !important;
+}
+
+/* Botones de avatar en el formulario */
+.avatar-opt {
+    transition: all 0.25s ease;
+}
+.avatar-opt.active {
+    border-color: #06b6d4 !important; /* cyan-500 */
+    background-color: rgba(6, 182, 212, 0.08) !important;
+    color: #0891b2 !important; /* cyan-600 */
+}
+
+/* Estilos de transición para las pestañas del artículo */
+.pollution-tab {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
